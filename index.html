@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Date With You ♡</title>
+<meta name="theme-color" content="#3a0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: intimate, hushed, premium — a private card, not a form
+   IDEA: an engraved invitation card with a gold hairline border
+   PICTURE: the card itself, then a timeline with hanging times
+   COLOUR and TYPE: wine ground, black panels, champagne gold, ivory; Cormorant + Jost
+   LAYOUT: one calm column, mobile first */
+:root{
+  --wine:#4a0d1a; --wine-deep:#2c0710; --black:#0e0a0b;
+  --gold:#d4b78c; --gold-soft:rgba(212,183,140,.35); --ivory:#f6efe3; --muted:rgba(246,239,227,.68);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ivory);font:300 16px/1.6 "Jost",system-ui,sans-serif;
+  background:radial-gradient(140% 60% at 50% 0%,#5e1324 0%,var(--wine) 45%,var(--wine-deep) 100%) var(--wine-deep);
+  min-height:100vh;overflow-x:clip;
+}
+.wrap{max-width:460px;margin:0 auto;padding:28px 18px 56px}
+.card{
+  position:relative;padding:48px 26px 40px;text-align:center;
+  border:1px solid var(--gold-soft);outline:1px solid var(--gold-soft);outline-offset:-8px;
+  background:linear-gradient(180deg,rgba(14,10,11,.35),rgba(14,10,11,.15));
+}
+.orn{display:block;margin:0 auto 18px;width:64px;height:auto}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+h1{font-size:44px;line-height:1.05;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance}
+h1 .h{color:var(--gold);font-size:.8em}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:21px;color:var(--muted);margin:0}
+.rule{width:56px;height:1px;background:var(--gold);margin:26px auto;opacity:.8}
+.date{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0}
+.intro{margin:22px auto 0;max-width:30ch;color:var(--ivory)}
+section{margin-top:34px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px;text-align:center}
+.note{text-align:center;color:var(--muted);font-size:14px;margin:0 0 20px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:20px 16px;background:rgba(14,10,11,.55);border:1px solid var(--gold-soft)}
+.tl .t,.tl .e{text-transform:uppercase}
+.tl li{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid rgba(212,183,140,.14)}
+.tl li:last-child{border-bottom:0}
+.t{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:var(--gold);white-space:nowrap;line-height:1.3}
+.e{line-height:1.45}
+.e b{font-weight:500;display:block}
+.e span{color:var(--muted);font-size:13.5px;letter-spacing:.01em;display:block;margin-top:2px}
+/* choices */
+fieldset{border:0;margin:0;padding:0}
+legend{width:100%;padding:0}
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{
+  display:grid;grid-template-columns:1fr 22px;align-items:center;gap:12px;min-height:64px;
+  padding:16px 18px;background:rgba(14,10,11,.55);border:1px solid var(--gold-soft);
+  transition:border-color .2s,background .2s;
+}
+.r{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.2;display:block}
+.f{font-size:14px;color:var(--muted);display:block;margin-top:3px}
+.dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);position:relative}
+.opt input:checked + .box{border-color:var(--gold);background:rgba(212,183,140,.12)}
+.opt input:checked + .box .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
+.opt input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:3px}
+.drop{text-align:center;padding:22px 20px;border:1px solid var(--gold-soft);background:rgba(14,10,11,.55)}
+.drop .t{font-size:26px;display:block;margin-bottom:4px}
+button{
+  display:block;width:100%;margin-top:34px;min-height:56px;border:0;cursor:pointer;
+  font:500 14px/1 "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--black);background:linear-gradient(180deg,#e6cfa6,var(--gold));transition:opacity .2s;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.msg{min-height:1.5em;margin:14px 0 0;text-align:center;font-size:14px;color:var(--gold)}
+.msg.err{color:#f2b8b5}
+/* success */
+#done{display:none}
+#done .card{padding:64px 26px 56px;margin-top:12vh}
+body.sent #rsvp{display:none}
+body.sent #done{display:block;animation:fade .8s ease both}
+.sum{margin:26px auto 0;max-width:32ch;color:var(--muted);font-size:15px}
+.sum b{color:var(--ivory);font-weight:400}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.sent #done{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<main id="rsvp">
+  <div class="card">
+    <svg class="orn" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h22M40 8h22" stroke="#d4b78c" stroke-width=".8"/><path d="M32 13s-6-3.6-6-7.2A3.2 3.2 0 0 1 32 4a3.2 3.2 0 0 1 6 1.8C38 9.4 32 13 32 13z" fill="none" stroke="#d4b78c" stroke-width=".9"/></svg>
+    <h1>A Date With You <span class="h">♡</span></h1>
+    <p class="sub">An evening planned just for us.</p>
+    <div class="rule"></div>
+    <p class="date">Thursday, 3 December 2026</p>
+    <p class="intro">Some plans are better when they’re made together. Let’s plan ours.</p>
+  </div>
+
+  <section>
+    <h2 style="margin-bottom:20px">PICKUP SCHEDULE</h2>
+    <ul class="tl">
+      <li><span class="t">8:20 am</span><span class="e"><b>Wakeup time</b></span></li>
+      <li><span class="t">8:40 am</span><span class="e"><b>Actual wakeup time</b></span></li>
+      <li><span class="t">9:30 am</span><span class="e"><b>Gym</b><span>Workout krke hot lgenge😌</span></span></li>
+      <li><span class="t">10:30 am</span><span class="e"><b>Tyaar hokke hot bnke niklenge</b><span>First makout🌚🙈…OBVIOUSLY</span></span></li>
+      <li><span class="t">12 pm</span><span class="e"><b>Maincourse</b></span></li>
+    </ul>
+  </section>
+
+  <form id="f" novalidate>
+    <section>
+      <fieldset>
+        <legend><h2>LUNCH SELECTION</h2><p class="note">Choose one</p></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="lunch" value="Olive – Cafe and Bar: Mix sauce pasta"><span class="box"><span><span class="r">Olive – Cafe and Bar</span><span class="f">Mix sauce pasta</span></span><span class="dot"></span></span></label>
+          <label class="opt"><input type="radio" name="lunch" value="Big Dome Pizza: Pizza"><span class="box"><span><span class="r">Big Dome Pizza</span><span class="f">Pizza</span></span><span class="dot"></span></span></label>
+          <label class="opt"><input type="radio" name="lunch" value="Chillis: Quesadilla"><span class="box"><span><span class="r">Chillis</span><span class="f">Quesadilla</span></span><span class="dot"></span></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section>
+      <fieldset>
+        <legend><h2>Dessert selection</h2><p class="note">Choose one</p></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="dessert" value="The Belgian Waffle Co.: Ice cream sundae"><span class="box"><span><span class="r">The Belgian Waffle Co.</span><span class="f">Ice cream sundae</span></span><span class="dot"></span></span></label>
+          <label class="opt"><input type="radio" name="dessert" value="Strawberry chocolate"><span class="box"><span><span class="r">Strawberry chocolate</span></span><span class="dot"></span></span></label>
+          <label class="opt"><input type="radio" name="dessert" value="Hot brownie with ice cream"><span class="box"><span><span class="r">Hot brownie with ice cream</span></span><span class="dot"></span></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2>Drop-off</h2>
+      <div class="drop" style="margin-top:20px"><span class="t">1:30 PM</span>Drop college ki backside by 1:30 PM</div>
+    </section>
+
+    <button type="submit" id="go" disabled>Lock in my choices</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<main id="done" aria-live="polite">
+  <div class="card">
+    <svg class="orn" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h22M40 8h22" stroke="#d4b78c" stroke-width=".8"/><path d="M32 13s-6-3.6-6-7.2A3.2 3.2 0 0 1 32 4a3.2 3.2 0 0 1 6 1.8C38 9.4 32 13 32 13z" fill="none" stroke="#d4b78c" stroke-width=".9"/></svg>
+    <h1>It’s a Date <span class="h">♡</span></h1>
+    <p class="sub">Your choices are locked in!</p>
+    <div class="rule"></div>
+    <p class="intro">Get ready for Thursday, 3 December.</p>
+    <p class="sum" id="sum"></p>
+  </div>
+</main>
+
+</div>
+<script>
+{
+  const ENDPOINT = "https://formsubmit.co/ajax/Navyamj2000@gmail.com";
+  const f = document.getElementById("f"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  const pick = n => (f.querySelector('input[name="'+n+'"]:checked')||{}).value || "";
+  const check = () => { go.disabled = !(pick("lunch") && pick("dessert")); };
+  f.addEventListener("change", check);
+
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const lunch = pick("lunch"), dessert = pick("dessert");
+    if (!lunch || !dessert) { msg.className = "msg err"; msg.textContent = "Please choose one lunch and one dessert."; return; }
+    go.disabled = true; go.textContent = "Sending…"; msg.className = "msg"; msg.textContent = "";
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "It's a Date ♡ — her choices for Thursday, 3 December",
+          _template: "table",
+          _captcha: "false",
+          Lunch: lunch,
+          Dessert: dessert,
+          Submitted: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
+      const s = document.getElementById("sum");
+      s.textContent = "";
+      s.append("Lunch: "); const b1 = document.createElement("b"); b1.textContent = lunch; s.append(b1);
+      s.append(document.createElement("br"));
+      s.append("Dessert: "); const b2 = document.createElement("b"); b2.textContent = dessert; s.append(b2);
+      document.body.classList.add("sent");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      msg.className = "msg err";
+      msg.textContent = "That didn’t go through. Please check your connection and try again.";
+      go.textContent = "Lock in my choices"; check();
+    }
+  });
+}
+</script>
+</body>
+</html>
